@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StockManagerAPP.Pages.UsuarioPage"
+             Title="StockManager">
+    <VerticalStackLayout Padding="30" Spacing="20">
+
+        <Label Text="Mi Perfil"
+               FontSize="22"
+               FontAttributes="Bold"
+               TextColor="White"
+               BackgroundColor="#2929EB"
+               Padding="10"
+               HorizontalTextAlignment="Center"/>
+
+        <Frame BackgroundColor="#EFEFEF"
+           CornerRadius="10"
+           Padding="15">
+
+            <VerticalStackLayout Spacing="10">
+
+                <Label Text="Nombre:" FontAttributes="Bold"/>
+                <Label x:Name="lblNombre"/>
+
+                <Label Text="Apellido:" FontAttributes="Bold"/>
+                <Label x:Name="lblApellido"/>
+
+                <Label Text="Rol:" FontAttributes="Bold"/>
+                <Label x:Name="lblRol"/>
+
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Botones -->
+        <Button Text="Modificar datos"
+            BackgroundColor="{StaticResource Primary}"
+            TextColor="White"
+            CornerRadius="8"
+            Clicked="BtnModificarDatos_Clicked"/>
+
+        <Button Text="Cambiar contraseña"
+            BackgroundColor="Transparent"
+            TextColor="{StaticResource Primary}"
+            Clicked="BtnCambiarPassword_Clicked"/>
+
+    </VerticalStackLayout>
+</ContentPage>

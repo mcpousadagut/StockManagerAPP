@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="StockManagerAPP.Pages.ProductoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="StockManager">
+
+    <Grid Padding="20" RowDefinitions="Auto,*">
+        <VerticalStackLayout Grid.Row="0" Spacing="20">
+
+            <Label
+                BackgroundColor="#2929EB"
+                FontAttributes="Bold"
+                FontSize="22"
+                HorizontalTextAlignment="Center"
+                Padding="10"
+                Text="Productos"
+                TextColor="White" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button
+                    x:Name="btnActivos"
+                    BackgroundColor="#2929EB"
+                    Clicked="BtnActivos_Clicked"
+                    Text="Activos"
+                    TextColor="White" />
+
+                <Button
+                    x:Name="btnDesactivados"
+                    BackgroundColor="#CCCCCC"
+                    Clicked="BtnDesactivados_Clicked"
+                    Text="Desactivados"
+                    TextColor="Black" />
+            </HorizontalStackLayout>
+
+            <Button
+                BackgroundColor="#2929EB"
+                Clicked="BtnInsertar_Clicked"
+                CornerRadius="8"
+                Text="Insertar producto"
+                TextColor="White" />
+
+        </VerticalStackLayout>
+
+        <CollectionView
+            x:Name="cvProductos"
+            Grid.Row="1"
+            SelectionChanged="cvProductos_SelectionChanged"
+            SelectionMode="Single">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame
+                        Margin="0,5"
+                        BorderColor="#ccc"
+                        InputTransparent="True"
+                        Padding="10">
+                        <VerticalStackLayout>
+                            <Label FontAttributes="Bold" Text="{Binding Nombre}" />
+                            <Label Text="{Binding Descripcion}" />
+                            <Label FontAttributes="Italic" Text="{Binding NombreCategoria}" />
+                            <Label Text="{Binding Precio, StringFormat='Precio: {0} €'}" />
+                            <Label Text="{Binding Stock, StringFormat='Stock: {0}'}" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>

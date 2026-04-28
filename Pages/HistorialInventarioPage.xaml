@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StockManagerAPP.Pages.HistorialInventarioPage"
+             Title="StockManager">
+
+    <Grid RowDefinitions="Auto,*" Padding="20">
+        <VerticalStackLayout Grid.Row="0" Spacing="20">
+
+            <Label Text="Historial de movimientos"
+               FontSize="22"
+               FontAttributes="Bold"/>
+
+            <!-- FILTRO POR PRODUCTO -->
+            <Picker x:Name="pickerProducto"
+                Title="Filtrar por producto"
+                SelectedIndexChanged="pickerProducto_SelectedIndexChanged"/>
+
+            <!-- FILTRO POR TIPO -->
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Todos"
+                    x:Name="btnTodos"
+                    BackgroundColor="#2929EB"
+                    TextColor="White"
+                    Clicked="BtnTodos_Clicked"/>
+
+                <Button Text="Entradas"
+                    x:Name="btnEntradas"
+                    BackgroundColor="#CCCCCC"
+                    TextColor="Black"
+                    Clicked="BtnEntradas_Clicked"/>
+
+                <Button Text="Salidas"
+                    x:Name="btnSalidas"
+                    BackgroundColor="#CCCCCC"
+                    TextColor="Black"
+                    Clicked="BtnSalidas_Clicked"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+        <!-- LISTA -->
+        <CollectionView Grid.Row="1"
+                        x:Name="cvMovimientos">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0,5" BorderColor="#ccc">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Producto}" FontAttributes="Bold"/>
+                            <Label Text="{Binding TipoMovimiento}"/>
+                            <Label Text="{Binding Cantidad, StringFormat='Cantidad: {0}'}"/>
+                            <Label Text="{Binding Usuario, StringFormat='Usuario: {0}'}"/>
+                            <Label Text="{Binding Fecha_Movimiento, StringFormat='{0:dd/MM/yyyy HH:mm}'}"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>

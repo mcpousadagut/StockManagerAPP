@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StockManagerAPP.Pages.LoginPage"
+             Title="Login"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20">
+            <BoxView HeightRequest="50"
+                     BackgroundColor="Transparent"/>
+
+            <Grid RowSpacing="20">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+
+                <Image Source="fondologin.png"
+                   Grid.Row="0"
+                   HorizontalOptions="Center"
+                   HeightRequest="120"
+                   WidthRequest="120"/>
+
+
+                <Frame BackgroundColor="#EFEFEF"
+                   CornerRadius="8"
+                   Padding="0"
+                   HasShadow="False"
+                   HeightRequest="50"
+                   Grid.Row="1">
+
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="35"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Image Source="usuario.png" Grid.Column="0" VerticalOptions="Center"/>
+
+                        <Entry x:Name="entryUsuario"
+                           Grid.Column="1"
+                           Placeholder="Nombre de usuario"
+                           TextColor="Black"
+                           BackgroundColor="Transparent"
+                           PlaceholderColor="#888888"
+                           HeightRequest="45"
+                           VerticalOptions="Center"
+                           HorizontalOptions="FillAndExpand"/>
+                    </Grid>
+                </Frame>
+
+
+                <Frame BackgroundColor="#EFEFEF"
+                   CornerRadius="8"
+                   Padding="0"
+                   HasShadow="False"
+                   HeightRequest="50"
+                   Grid.Row="2">
+
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="35"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Image Source="candado.png" Grid.Column="0" VerticalOptions="Center"/>
+
+                        <Entry x:Name="entryPassword"
+                           Grid.Column="1"
+                           Placeholder="Contraseña"
+                           IsPassword="True"
+                           TextColor="Black"
+                           BackgroundColor="Transparent"
+                           PlaceholderColor="#888888"
+                           HeightRequest="45"
+                           VerticalOptions="Center"
+                           HorizontalOptions="FillAndExpand"/>
+                    </Grid>
+                </Frame>
+
+
+                <Button Text="Iniciar sesión"
+                    Grid.Row="3"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="{StaticResource White}"
+                    CornerRadius="8"
+                    HeightRequest="45"
+                    Clicked="BtnLogin_Clicked"/>
+
+
+                <StackLayout Grid.Row="4"
+                         Orientation="Horizontal"
+                         HorizontalOptions="Center"
+                         Spacing="20">
+
+                    <Button Text="Registrarse"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource Primary}"
+                        Clicked="BtnRegister_Clicked"/>
+
+                    <Button Text="¿Olvidaste tu contraseña?"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource Primary}"
+                        Clicked="BtnForgotPassword_Clicked"/>
+                </StackLayout>
+
+            </Grid>
+
+
+            <BoxView HeightRequest="170"
+                     BackgroundColor="Transparent"/>
+
+            <Button Text="Configurar servidor"
+                Clicked="ConfigurarServidor_Clicked"
+                FontSize="14"
+                TextColor="Gray"
+                BackgroundColor="Transparent"
+                HorizontalOptions="Center"
+                Margin="0,20,0,40"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

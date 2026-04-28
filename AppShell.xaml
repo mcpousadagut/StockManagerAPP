@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="StockManagerAPP.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:StockManagerAPP"
+    xmlns:Pages="clr-namespace:StockManagerAPP.Pages"
+    Title="StockManagerAPP"
+    Shell.TitleColor="White"
+    Shell.ForegroundColor="White"
+    FlyoutBehavior="Flyout"
+    BackgroundColor="#2929EB">
+
+    <!-- HOME -->
+    <FlyoutItem x:Name="flyoutHome" Title="Home" Route="HomePage" Icon="casa.png">
+        <ShellContent ContentTemplate="{DataTemplate Pages:HomePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem x:Name="flyoutAdminHome" Title="Home" Route="AdminHomePage" Icon="admin.png">
+        <ShellContent ContentTemplate="{DataTemplate Pages:AdminHomePage}" />
+    </FlyoutItem>
+
+    <!-- UsuarioAPP -->
+    <FlyoutItem x:Name="flyoutUsuario" Title="Mi Perfil" Route="UsuarioPage" Icon="usuario.png">
+        <ShellContent ContentTemplate="{DataTemplate Pages:UsuarioPage}" />
+    </FlyoutItem>
+    <FlyoutItem x:Name="flyoutInventario" Title="Movimientos" Route="InventarioPage" Icon="inventario.png">
+        <ShellContent ContentTemplate="{DataTemplate Pages:InventarioPage}" />
+    </FlyoutItem>
+    <FlyoutItem x:Name="flyoutProducto" Title="Productos" Route="ProductoPage" Icon="producto.png">
+        <ShellContent ContentTemplate="{DataTemplate Pages:ProductoPage}" />
+    </FlyoutItem>
+    <FlyoutItem x:Name="flyoutCategoria" Title="Categorias" Route="CategoriaPage" Icon="categoria.png">
+        <ShellContent ContentTemplate="{DataTemplate Pages:CategoriaPage}" />
+    </FlyoutItem>
+
+    <!-- Administrador -->
+    <FlyoutItem x:Name="flyoutAdminUsuario" Title="Usuarios" Route="AdminUsuarioPage" Icon="gestion.png">
+        <ShellContent ContentTemplate="{DataTemplate Pages:AdminUsuarioPage}" />
+    </FlyoutItem>
+    <FlyoutItem x:Name="flyoutAdminInventario" Title="Movimientos" Route="InventarioPage" Icon="inventario.png">
+        <ShellContent ContentTemplate="{DataTemplate Pages:InventarioPage}" />
+    </FlyoutItem>
+    <FlyoutItem x:Name="flyoutAdminProducto" Title="Productos" Route="AdminProductoPage" Icon="producto.png">
+        <ShellContent ContentTemplate="{DataTemplate Pages:AdminProductoPage}" />
+    </FlyoutItem>
+    <FlyoutItem x:Name="flyoutAdminCategoria" Title="Categorias" Route="AdminCategoriaPage" Icon="categoria.png">
+        <ShellContent ContentTemplate="{DataTemplate Pages:AdminCategoriaPage}" />
+    </FlyoutItem>
+
+    <!-- Logout -->
+    <MenuItem Text="Cerrar sesión"
+              Clicked="BtnLogoutClicked"
+              IconImageSource="logout.png" />
+
+</Shell>
